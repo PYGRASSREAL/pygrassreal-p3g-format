@@ -9,13 +9,13 @@
 
 [![Specification](https://img.shields.io/badge/Specification-v1.5-blue.svg)](SPECIFICATION.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![MIME Type](https://img.shields.io/badge/MIME%20(Pending)-text%2Fvnd.pygrassreal.p3g-yellow.svg)](docs/IANA_MIME_REGISTRATION_P3G.md)
+[![MIME Type](https://img.shields.io/badge/MIME%20(Pending)-text%2Fvnd.pygrassreal.p3g-yellow.svg)](SPECIFICATION.md)
 [![NVIDIA Inception](https://img.shields.io/badge/NVIDIA%20Inception-Program%20Member-76B900?logo=nvidia&logoColor=white)](https://www.nvidia.com/en-us/startups/)
 [![NASA Space Apps 2026](https://img.shields.io/badge/NASA%20Space%20Apps-2026%20Global%20Participant-0B3D91?logo=nasa&logoColor=white)](https://www.spaceappschallenge.org/)
 
 **A safe, non-Turing-complete UTF-8 declarative scripting format that controls images, video, audio, safe vector overlays, native HUD controls, and scroll timelines — and references `.py3s` / `.py4s` for 3D/4D models without HTML, CSS, DOM, JavaScript, or embedded 3D binary data.**
 
-[📖 Read Specification](SPECIFICATION.md) • [📄 IANA Registration Template](docs/IANA_MIME_REGISTRATION_P3G.md) • [🧪 Examples](examples/) • [🏛️ Official Platform](https://pygrassreal.ai)
+[📖 Read Specification](SPECIFICATION.md) • [🧪 Examples](examples/) • [🏛️ Official Platform](https://pygrassreal.ai)
 
 </div>
 
@@ -75,7 +75,6 @@ Compact pipe-delimited notation is also supported for concise links and local to
 ## Repository Layout
 
 - [`SPECIFICATION.md`](SPECIFICATION.md) — Full `text/vnd.pygrassreal.p3g` v1.5 specification (English).
-- [`docs/IANA_MIME_REGISTRATION_P3G.md`](docs/IANA_MIME_REGISTRATION_P3G.md) — RFC 6838 registration template for `text/vnd.pygrassreal.p3g`.
 - [`examples/sample_blueprint.p3g`](examples/sample_blueprint.p3g) — Blueprint overlay & safe vector graphics example.
 - [`examples/sample_scene_wrapper.p3g`](examples/sample_scene_wrapper.p3g) — Scene wrapper, HUD, and scroll-timeline example referencing `.py3s`.
 - [`LICENSE`](LICENSE) — MIT License.

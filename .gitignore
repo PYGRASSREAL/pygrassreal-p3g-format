@@ -1,5 +1,5 @@
-# Internal filing guides (Private / Not for public repo)
-docs/COPYRIGHT_RECORDATION_GUIDE.md
+# Internal filing guides & IANA drafts (Private / Not for public repo)
+docs/*
 
 # Python cache & virtual environments
 __pycache__/
