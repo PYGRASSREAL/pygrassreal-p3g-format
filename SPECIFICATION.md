@@ -1,6 +1,6 @@
 # PyGrassReal `.p3g` Declarative Spatial Script Specification
 
-- **Media Type:** `text/vnd.pygrassreal.p3g`
+- **Media Type:** `text/vnd.pygrassreal.p3g` *(IANA Registration Pending)*
 - **Specification Version:** `1.5`
 - **File Extension:** `.p3g`
 - **Character Encoding:** UTF-8 (strict)
@@ -17,16 +17,16 @@ Unlike HTML/CSS/DOM/JavaScript documents, `.p3g` provides no general-purpose scr
 
 | Component | Identifier | Role |
 | :--- | :--- | :--- |
-| **Multimedia & Spatial Page Script** | `text/vnd.pygrassreal.p3g` (`.p3g`) | Plain-text UTF-8 declarative DSL controlling images, video, audio, HUD widgets, camera keyframes, scroll timelines, safe vector overlays, and external asset references. |
-| **3D Asset Container** | `model/vnd.pygrassreal.py3s` (`.py3s`) | Binary container encapsulating compressed 3DGS (`.spz`), 1:1 physics collision mesh, metadata, thumbnail, and optional 3D print package. |
-| **4D Dynamic Asset** | `model/vnd.pygrassreal.py4s` (`.py4s`) | Binary container encapsulating 4D dynamic Gaussian Splatting motion and deformable collision geometry. |
-| **Deep-Link URI Scheme** | `py3s://` *(Provisional, RFC 7595)* | OS-level deep-link scheme launching native spatial viewers directly without an HTML browser. |
+| **Multimedia & Spatial Page Script** | `text/vnd.pygrassreal.p3g` (`.p3g`) *(IANA Pending)* | Plain-text UTF-8 declarative DSL controlling images, video, audio, HUD widgets, camera keyframes, scroll timelines, safe vector overlays, and external asset references. |
+| **3D Asset Container** | `model/vnd.pygrassreal.py3s` (`.py3s`) *(IANA Registered)* | Binary container encapsulating compressed 3DGS (`.spz`), 1:1 physics collision mesh, metadata, thumbnail, and optional 3D print package. |
+| **4D Dynamic Asset** | `model/vnd.pygrassreal.py4s` (`.py4s`) *(IANA Registered)* | Binary container encapsulating 4D dynamic Gaussian Splatting motion and deformable collision geometry. |
+| **Deep-Link URI Scheme** | `py3s://` *(Provisional, RFC 7595, IANA Pending)* | OS-level deep-link scheme launching native spatial viewers directly without an HTML browser. |
 
 ---
 
 ## 2. Media Type, Encoding & Lexical Rules
 
-- **Media Type:** `text/vnd.pygrassreal.p3g`
+- **Media Type:** `text/vnd.pygrassreal.p3g` *(IANA Registration Pending)*
 - **Required Parameters:** None (`N/A`)
 - **Optional Parameters:** `charset` — defaults to `utf-8`; when explicitly specified, `utf-8` is the only valid value.
 - **Line Endings:** LF (`0x0A`) or CRLF (`0x0D 0x0A`).
@@ -138,5 +138,5 @@ Conformant parsers and viewers MUST enforce the following invariants:
   ```http
   Content-Type: text/vnd.pygrassreal.p3g; charset=utf-8
   ```
-- **URI Integration:** Clients implementing `py3s://` request `Accept: text/vnd.pygrassreal.p3g, model/vnd.pygrassreal.py3s, model/vnd.pygrassreal.py4s, application/octet-stream, application/json;q=0.9, */*;q=0.5`.
+- **URI Integration:** Clients implementing `py3s://` *(Provisional, IANA Pending)* request `Accept: text/vnd.pygrassreal.p3g, model/vnd.pygrassreal.py3s, model/vnd.pygrassreal.py4s, application/octet-stream, application/json;q=0.9, */*;q=0.5`.
 - **Line Endings & Identifiers:** Identifiers match `[a-zA-Z_][a-zA-Z0-9_]{0,63}`. Conformant parsers accept both LF and CRLF line endings seamlessly across Windows, macOS, and Linux.

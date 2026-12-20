@@ -9,7 +9,7 @@
 
 [![Specification](https://img.shields.io/badge/Specification-v1.5-blue.svg)](SPECIFICATION.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![MIME Type](https://img.shields.io/badge/MIME-text%2Fvnd.pygrassreal.p3g-blue.svg)](docs/IANA_MIME_REGISTRATION_P3G.md)
+[![MIME Type](https://img.shields.io/badge/MIME%20(Pending)-text%2Fvnd.pygrassreal.p3g-yellow.svg)](docs/IANA_MIME_REGISTRATION_P3G.md)
 [![NVIDIA Inception](https://img.shields.io/badge/NVIDIA%20Inception-Program%20Member-76B900?logo=nvidia&logoColor=white)](https://www.nvidia.com/en-us/startups/)
 [![NASA Space Apps 2026](https://img.shields.io/badge/NASA%20Space%20Apps-2026%20Global%20Participant-0B3D91?logo=nasa&logoColor=white)](https://www.spaceappschallenge.org/)
 
@@ -27,10 +27,10 @@
 
 | Standard | MIME / Scheme | Purpose |
 | :--- | :--- | :--- |
-| **`.p3g`** | `text/vnd.pygrassreal.p3g` | **Declarative plain-text script** (UTF-8) controlling images, video, audio, HUD controls, scroll storytelling, and safe vector overlays — referencing external `.py3s`/`.py4s` 3D/4D models (no 3D binary data inside `.p3g`). |
-| **`.py3s`** | `model/vnd.pygrassreal.py3s` | **Binary 3D asset container** combining compressed `.spz` 3DGS, 1:1 physics collision mesh, metadata, thumbnail, and optional 3D print package. |
-| **`.py4s`** | `model/vnd.pygrassreal.py4s` | **Binary 4D dynamic asset container** with temporal motion fields and deformable physics collision. |
-| **`py3s://`** | Provisional URI Scheme (RFC 7595) | **OS deep-link scheme** launching native spatial browsers directly without an HTML browser. |
+| **`.p3g`** | `text/vnd.pygrassreal.p3g` *(IANA Pending)* | **Declarative plain-text script** (UTF-8) controlling images, video, audio, HUD controls, scroll storytelling, and safe vector overlays — referencing external `.py3s`/`.py4s` 3D/4D models (no 3D binary data inside `.p3g`). |
+| **`.py3s`** | `model/vnd.pygrassreal.py3s` *(IANA Registered)* | **Binary 3D asset container** combining compressed `.spz` 3DGS, 1:1 physics collision mesh, metadata, thumbnail, and optional 3D print package. |
+| **`.py4s`** | `model/vnd.pygrassreal.py4s` *(IANA Registered)* | **Binary 4D dynamic asset container** with temporal motion fields and deformable physics collision. |
+| **`py3s://`** | Provisional URI Scheme (RFC 7595, IANA Pending) | **OS deep-link scheme** launching native spatial browsers directly without an HTML browser. |
 
 ---
 
