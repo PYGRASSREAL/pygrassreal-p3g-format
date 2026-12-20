@@ -1,0 +1,13 @@
+# PyGrassReal Spec v1.1 Plain-Text .p3g Blueprint
+load sample_beam.p3g
+stress > 0.75 : #ff3300
+panel "Blueprint v1.1"
+slider "Load" 0..100 -> load
+img "sample_logo.qoi" at (14, 92) size (128, 32)
+plane "sample_floorplan.qoi" pos (0, -0.35, 0) size (6, 4)
+line (-2, 0.25, 0) -> (2, 0.25, 0) #22c55e width 2.5
+rect (20, 420) size (140, 80) #38bdf8 width 2
+path "M20 520 L160 520 L90 460 Z" #f97316 width 2.5
+svg "sample_diagram.svg" at (180, 420)
+text "Load: {load}% | Threshold: {stress_threshold}"
+cam orbit

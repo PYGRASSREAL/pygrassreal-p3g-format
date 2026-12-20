@@ -1,0 +1,17 @@
+# PyGrassReal .p3g Plain-Text Multimedia & Spatial Page Script
+load sample_model.py3s
+img "assets/logo.qoi" at (16, 16) size (120, 36)
+video "media/intro.mp4" at (0, 0) size (0, 0) behind -> time
+audio "media/ambient.ogg" loop volume 0.6 -> time
+panel "Bridge Structural Inspection"
+stress > 0.75 : #ff3300
+slider "Load" 0..100 -> load
+btn "Reset View" -> reset
+btn "Top View" -> top
+scroll 0..1 -> time step 0.05
+cam_kf 0.0 (3.5, 1.8, 3.5) -> (0.0, 0.2, 0.0)
+cam_kf 1.0 (0.0, 4.0, 2.2) -> (0.0, 0.2, 0.0)
+when 0.0..0.5 text "Phase 1: Baseline load ({load}%)"
+when 0.5..1.0 text "Phase 2: Peak inspection | Stress > {stress_threshold}"
+text "Active splats: {splats}"
+cam orbit

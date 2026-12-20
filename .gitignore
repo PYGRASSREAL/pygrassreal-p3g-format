@@ -1,0 +1,23 @@
+# Internal filing guides (Private / Not for public repo)
+docs/COPYRIGHT_RECORDATION_GUIDE.md
+
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Build artifacts & compiled binary caches
+build/
+dist/
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Editor & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
