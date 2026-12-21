@@ -18,7 +18,7 @@ Unlike HTML/CSS/DOM/JavaScript/XML documents, `.p3g` provides no general-purpose
 | Component | Identifier | Role |
 | :--- | :--- | :--- |
 | **Multimedia & Spatial Page Script** | `text/vnd.pygrassreal.p3g` (`.p3g`) *(IANA Pending)* | Plain-text UTF-8 declarative DSL controlling images, video, audio, HUD widgets, camera keyframes, scroll timelines, native vector overlays (`line`/`rect`/`path`), and external asset references. |
-| **Offline Single-File Bundle** | `application/vnd.pygrassreal.p3g+zip` (`.p3gz`) *(IANA Pending)* | Self-contained PKZIP 2.0 bundle packaging `index.p3g`, optional `manifest.json`, `.py3s`/`.py4s` models, passive media, and optional depth-1 `STORED` `.p3z` packs. |
+| **Offline Single-File Bundle** | `application/vnd.pygrassreal.p3gz+zip` (`.p3gz`) *(IANA Pending)* | Self-contained PKZIP 2.0 bundle packaging `index.p3g`, optional `manifest.json`, `.py3s`/`.py4s` models, passive media, and optional depth-1 `STORED` `.p3z` packs. |
 | **Passive Media Pack** | `application/vnd.pygrassreal.p3z+zip` (`.p3z`) *(IANA Pending)* | Zero-script passive media pack organizing `images/`, `video/`, `audio/`, and `text/` with SHA-256 manifest verification (no `.svg`, `.pdf`, `.p3g`, or 3D). |
 | **3D Asset Container** | `model/vnd.pygrassreal.py3s` (`.py3s`) *(IANA Registered)* | Binary container encapsulating compressed 3DGS (`.spz`), 1:1 physics collision mesh, metadata, thumbnail, and optional 3D print package. |
 | **4D Dynamic Asset** | `model/vnd.pygrassreal.py4s` (`.py4s`) *(IANA Registered)* | Binary container encapsulating 4D dynamic Gaussian Splatting motion and deformable collision geometry. |
@@ -141,5 +141,5 @@ Conformant parsers and viewers MUST enforce the following invariants:
   ```http
   Content-Type: text/vnd.pygrassreal.p3g; charset=utf-8
   ```
-- **URI Integration:** Clients implementing `py3s://` *(Provisional, IANA Pending)* request `Accept: application/vnd.pygrassreal.p3g+zip, application/vnd.pygrassreal.p3z+zip, text/vnd.pygrassreal.p3g, model/vnd.pygrassreal.py3s, model/vnd.pygrassreal.py4s, application/octet-stream, application/json;q=0.9, */*;q=0.5`.
+- **URI Integration:** Clients implementing `py3s://` *(Provisional, IANA Pending)* request `Accept: application/vnd.pygrassreal.p3gz+zip, application/vnd.pygrassreal.p3z+zip, text/vnd.pygrassreal.p3g, model/vnd.pygrassreal.py3s, model/vnd.pygrassreal.py4s, application/octet-stream, application/json;q=0.9, */*;q=0.5`.
 - **Line Endings & Identifiers:** Identifiers match `[a-zA-Z_][a-zA-Z0-9_]{0,63}`. Conformant parsers accept both LF and CRLF line endings seamlessly across Windows, macOS, and Linux.
