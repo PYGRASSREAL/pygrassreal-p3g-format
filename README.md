@@ -13,7 +13,7 @@
 [![NVIDIA Inception](https://img.shields.io/badge/NVIDIA%20Inception-Program%20Member-76B900?logo=nvidia&logoColor=white)](https://www.nvidia.com/en-us/startups/)
 [![NASA Space Apps 2026](https://img.shields.io/badge/NASA%20Space%20Apps-2026%20Global%20Participant-0B3D91?logo=nasa&logoColor=white)](https://www.spaceappschallenge.org/)
 
-**A safe, non-Turing-complete UTF-8 declarative scripting format that controls images, video, audio, safe vector overlays, native HUD controls, and scroll timelines — and references `.py3s` / `.py4s` for 3D/4D models without HTML, CSS, DOM, JavaScript, or embedded 3D binary data.**
+**A safe, non-Turing-complete UTF-8 declarative scripting format that controls images, video, audio, native vector overlays (`line`/`rect`/`path`), native HUD controls, and scroll timelines — and references `.py3s` / `.py4s` for 3D/4D models with zero HTML, CSS, DOM, JavaScript, XML/SVG, PDF, or embedded 3D binary data.**
 
 [📖 Read Specification](SPECIFICATION.md) • [🧪 Examples](examples/) • [🏛️ Official Platform](https://pygrassreal.ai)
 
@@ -27,7 +27,9 @@
 
 | Standard | MIME / Scheme | Purpose |
 | :--- | :--- | :--- |
-| **`.p3g`** | `text/vnd.pygrassreal.p3g` *(IANA Pending)* | **Declarative plain-text script** (UTF-8) controlling images, video, audio, HUD controls, scroll storytelling, and safe vector overlays — referencing external `.py3s`/`.py4s` 3D/4D models (no 3D binary data inside `.p3g`). |
+| **`.p3g`** | `text/vnd.pygrassreal.p3g` *(IANA Pending)* | **Declarative plain-text script** (UTF-8) controlling images, video, audio, HUD controls, scroll storytelling, and native vector overlays (`line`/`rect`/`path`) — referencing external `.py3s`/`.py4s` 3D/4D models (no 3D binary data or XML/SVG inside `.p3g`). |
+| **`.p3gz`** | `application/vnd.pygrassreal.p3g+zip` *(IANA Pending)* | **Self-contained offline ZIP bundle** packing `mimetype`, `index.p3g`, optional `manifest.json`, `.py3s`/`.py4s` models, passive media, and optional depth-1 `STORED` `.p3z` packs. |
+| **`.p3z`** | `application/vnd.pygrassreal.p3z+zip` *(IANA Pending)* | **Zero-script passive media pack** organizing `images/`, `video/`, `audio/`, and `text/` with SHA-256 manifest verification (no `.svg`, `.pdf`, `.p3g`, or 3D). |
 | **`.py3s`** | `model/vnd.pygrassreal.py3s` *(IANA Registered)* | **Binary 3D asset container** combining compressed `.spz` 3DGS, 1:1 physics collision mesh, metadata, thumbnail, and optional 3D print package. |
 | **`.py4s`** | `model/vnd.pygrassreal.py4s` *(IANA Registered)* | **Binary 4D dynamic asset container** with temporal motion fields and deformable physics collision. |
 | **`py3s://`** | Provisional URI Scheme (RFC 7595, IANA Pending) | **OS deep-link scheme** launching native spatial browsers directly without an HTML browser. |
@@ -65,7 +67,7 @@ Compact pipe-delimited notation is also supported for concise links and local to
 
 ## Key Safety Properties
 
-- **Zero HTML / CSS / DOM / JavaScript** — strict whitelist parser with no `eval`, loops, arbitrary file I/O, networking, or OS command execution.
+- **Zero HTML / CSS / DOM / JavaScript / XML / SVG / PDF** — strict whitelist parser using native vector commands (`line`/`rect`/`path`) with no `eval`, loops, arbitrary file I/O, networking, or OS command execution.
 - **Strict Byte Validation** — valid UTF-8, max `64 KiB`, max `128` commands, rejects NUL/control characters and binary container magics (`"P3G1"`, `"PY3S"`, `"PY4S"`).
 - **Safe Asset & Media Paths** — blocks `..`, backslashes, colons, and absolute roots; enforces explicit extension whitelists per directive.
 - **Remote Compiler Isolation** — remote `.p3g` inputs never trigger local parametric compilation.
@@ -75,7 +77,7 @@ Compact pipe-delimited notation is also supported for concise links and local to
 ## Repository Layout
 
 - [`SPECIFICATION.md`](SPECIFICATION.md) — Full `text/vnd.pygrassreal.p3g` v1.5 specification (English).
-- [`examples/sample_blueprint.p3g`](examples/sample_blueprint.p3g) — Blueprint overlay & safe vector graphics example.
+- [`examples/sample_blueprint.p3g`](examples/sample_blueprint.p3g) — Blueprint overlay & native vector graphics example.
 - [`examples/sample_scene_wrapper.p3g`](examples/sample_scene_wrapper.p3g) — Scene wrapper, HUD, and scroll-timeline example referencing `.py3s`.
 - [`LICENSE`](LICENSE) — MIT License.
 

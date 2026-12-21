@@ -11,13 +11,15 @@
 
 ## 1. Overview & Ecosystem Role
 
-`.p3g` (`text/vnd.pygrassreal.p3g`) is a **plain-text, UTF-8, declarative, non-Turing-complete multimedia and spatial page scripting language** for **Image (`img`, `plane`, `seq`), Video (`video`, `matte`), Audio (`audio`), safe vector overlays, native HUD dashboards, and scroll-driven storytelling**. It references external 3D/4D model assets (`model/vnd.pygrassreal.py3s` and `model/vnd.pygrassreal.py4s`) without embedding binary 3D geometry or splat data in `.p3g`.
+`.p3g` (`text/vnd.pygrassreal.p3g`) is a **plain-text, UTF-8, declarative, non-Turing-complete multimedia and spatial page scripting language** for **Image (`img`, `plane`, `seq`), Video (`video`, `matte`), Audio (`audio`), native vector overlays (`line`, `rect`, `path`), native HUD dashboards, and scroll-driven storytelling** (Zero-XML/SVG). It references external 3D/4D model assets (`model/vnd.pygrassreal.py3s` and `model/vnd.pygrassreal.py4s`) without embedding binary 3D geometry or splat data in `.p3g`.
 
-Unlike HTML/CSS/DOM/JavaScript documents, `.p3g` provides no general-purpose scripting, DOM mutation, arbitrary file I/O, network primitives, or process execution. It separates **declarative multimedia presentation and interaction** from **binary 3D/4D asset containers**:
+Unlike HTML/CSS/DOM/JavaScript/XML documents, `.p3g` provides no general-purpose scripting, XML/SVG imports, PDF actions, DOM mutation, arbitrary file I/O, network primitives, or process execution. It separates **declarative multimedia presentation and interaction** from **binary 3D/4D asset containers** and **offline archives**:
 
 | Component | Identifier | Role |
 | :--- | :--- | :--- |
-| **Multimedia & Spatial Page Script** | `text/vnd.pygrassreal.p3g` (`.p3g`) *(IANA Pending)* | Plain-text UTF-8 declarative DSL controlling images, video, audio, HUD widgets, camera keyframes, scroll timelines, safe vector overlays, and external asset references. |
+| **Multimedia & Spatial Page Script** | `text/vnd.pygrassreal.p3g` (`.p3g`) *(IANA Pending)* | Plain-text UTF-8 declarative DSL controlling images, video, audio, HUD widgets, camera keyframes, scroll timelines, native vector overlays (`line`/`rect`/`path`), and external asset references. |
+| **Offline Single-File Bundle** | `application/vnd.pygrassreal.p3g+zip` (`.p3gz`) *(IANA Pending)* | Self-contained PKZIP 2.0 bundle packaging `index.p3g`, optional `manifest.json`, `.py3s`/`.py4s` models, passive media, and optional depth-1 `STORED` `.p3z` packs. |
+| **Passive Media Pack** | `application/vnd.pygrassreal.p3z+zip` (`.p3z`) *(IANA Pending)* | Zero-script passive media pack organizing `images/`, `video/`, `audio/`, and `text/` with SHA-256 manifest verification (no `.svg`, `.pdf`, `.p3g`, or 3D). |
 | **3D Asset Container** | `model/vnd.pygrassreal.py3s` (`.py3s`) *(IANA Registered)* | Binary container encapsulating compressed 3DGS (`.spz`), 1:1 physics collision mesh, metadata, thumbnail, and optional 3D print package. |
 | **4D Dynamic Asset** | `model/vnd.pygrassreal.py4s` (`.py4s`) *(IANA Registered)* | Binary container encapsulating 4D dynamic Gaussian Splatting motion and deformable collision geometry. |
 | **Deep-Link URI Scheme** | `py3s://` *(Provisional, RFC 7595, IANA Pending)* | OS-level deep-link scheme launching native spatial viewers directly without an HTML browser. |
@@ -74,15 +76,16 @@ Every runtime statement MUST match one of the whitelisted commands below. Unknow
 | `~text "<template>"` | `text "<template>"` | Displays text with optional template tokens (`{splats}`, `{load}`, `{scale}`, `{time}`, `{stress_threshold}`, `{price}`, `{currency}`). |
 | `~img:<path>[@(x,y)][:wxh]` | `img "<path>" [at (x,y)] [size (w,h)]` | Displays a sandboxed 2D raster image (`.qoi` / `.png`) on the HUD. Defaults: `at (12, 58)`, `size (120, 40)`. Width and height must be `> 0`. |
 
-### 3.4 Spatial Overlays & Safe Vector Graphics
+### 3.4 Spatial Overlays & Native Vector Graphics
 
 | Compact Alias | Readable Syntax | Description |
 | :--- | :--- | :--- |
 | `!plane:<path>@(x,y,z)[:wxh]` | `plane "<path>" pos (x,y,z) size (w,h)` | Places a textured 3D reference plane in scene coordinates (e.g., floorplan `.qoi`/`.png`). Width and height must be `> 0`. |
 | `-l:...` | `line (x1,y1,z1) -> (x2,y2,z2) #hex [width <w>]` | Draws a 3D or 2D annotation line segment (`width > 0`). |
 | `-r:...` | `rect (x,y) size (w,h) #hex [width <w>]` | Draws a 2D vector rectangle overlay (`w, h, width > 0`). |
-| `-p:...` | `path "<svg_d>" #hex [width <w>]` | Draws a safe SVG path subset (`width > 0`); no scripts, event handlers, or external entities. |
-| `-svg:<path>...` | `svg "<path>" [at (x,y)]` | Loads a sandboxed local SVG vector diagram (rendered with script/XXE/external-resource stripping). |
+| `-p:...` | `path "<d>" #hex [width <w>]` | Draws native 2D vector path commands (`M`, `L`, `H`, `V`, `C`, `Q`, `Z`) with `width > 0` and zero XML/SVG. |
+
+> **Note:** External `.svg` XML imports are explicitly excluded from `.p3g` v1.5 to preserve a Zero-XML/Zero-SVG attack surface; represent diagrams using native `line`, `rect`, and `path` commands directly.
 
 ### 3.5 Multimedia, Audio & Scroll Timeline
 
@@ -120,7 +123,7 @@ When `@ui` is omitted, scripts are parsed directly as runtime declarative comman
 
 Conformant parsers and viewers MUST enforce the following invariants:
 
-1. **Non-Turing-Complete Whitelist:** No loops, recursion, user-defined functions, dynamic code evaluation (`eval`), HTML/CSS/DOM parsing, JavaScript, WebAssembly, or shell/OS process execution.
+1. **Non-Turing-Complete Whitelist:** No loops, recursion, user-defined functions, dynamic code evaluation (`eval`), HTML/CSS/DOM parsing, XML/SVG, PDF, JavaScript, WebAssembly, or shell/OS process execution.
 2. **Strict Byte & Resource Limits:** Enforce valid UTF-8, reject NUL/C0/DEL control characters (except `\t`, `\n`, `\r`), reject binary container magics (`"P3G1"`, `"PY3S"`, `"PY4S"`), cap input at `64 KiB`, cap runtime commands at `128`, cap `seq` frames at `2,000`, and require finite IEEE 754 floats for all numeric parameters.
 3. **Path Traversal & Extension Whitelists:** Reject paths containing `..`, `\`, `\0`, `:`, or leading `/` / `\`. Enforce explicit extension whitelists:
    - `seq`: `.webp`, `.png`, `.qoi`
@@ -138,5 +141,5 @@ Conformant parsers and viewers MUST enforce the following invariants:
   ```http
   Content-Type: text/vnd.pygrassreal.p3g; charset=utf-8
   ```
-- **URI Integration:** Clients implementing `py3s://` *(Provisional, IANA Pending)* request `Accept: text/vnd.pygrassreal.p3g, model/vnd.pygrassreal.py3s, model/vnd.pygrassreal.py4s, application/octet-stream, application/json;q=0.9, */*;q=0.5`.
+- **URI Integration:** Clients implementing `py3s://` *(Provisional, IANA Pending)* request `Accept: application/vnd.pygrassreal.p3g+zip, application/vnd.pygrassreal.p3z+zip, text/vnd.pygrassreal.p3g, model/vnd.pygrassreal.py3s, model/vnd.pygrassreal.py4s, application/octet-stream, application/json;q=0.9, */*;q=0.5`.
 - **Line Endings & Identifiers:** Identifiers match `[a-zA-Z_][a-zA-Z0-9_]{0,63}`. Conformant parsers accept both LF and CRLF line endings seamlessly across Windows, macOS, and Linux.
