@@ -21,18 +21,9 @@
 
 ---
 
-## Ecosystem Role
+## Overview
 
-`.p3g` complements the existing IANA-registered PyGrassReal binary asset standards rather than replacing them:
-
-| Standard | MIME / Scheme | Purpose |
-| :--- | :--- | :--- |
-| **`.p3g`** | `text/vnd.pygrassreal.p3g` *(IANA Pending)* | **Declarative plain-text script** (UTF-8) controlling images, video, audio, HUD controls, scroll storytelling, and native vector overlays (`line`/`rect`/`path`) — referencing external `.py3s`/`.py4s` 3D/4D models (no 3D binary data or XML/SVG inside `.p3g`). |
-| **`.p3gz`** | `application/vnd.pygrassreal.p3gz+zip` *(IANA Pending)* | **Self-contained offline ZIP bundle** packing `mimetype`, `index.p3g`, optional `manifest.json`, `.py3s`/`.py4s` models, passive media, and optional depth-1 `STORED` `.p3z` packs. |
-| **`.p3z`** | `application/vnd.pygrassreal.p3z+zip` *(IANA Pending)* | **Zero-script passive media pack** organizing `images/`, `video/`, `audio/`, and `text/` with SHA-256 manifest verification (no `.svg`, `.pdf`, `.p3g`, or 3D). |
-| **`.py3s`** | `model/vnd.pygrassreal.py3s` *(IANA Registered)* | **Binary 3D asset container** combining compressed `.spz` 3DGS, 1:1 physics collision mesh, metadata, thumbnail, and optional 3D print package. |
-| **`.py4s`** | `model/vnd.pygrassreal.py4s` *(IANA Registered)* | **Binary 4D dynamic asset container** with temporal motion fields and deformable physics collision. |
-| **`py3s://`** | Provisional URI Scheme (RFC 7595, IANA Pending) | **OS deep-link scheme** launching native spatial browsers directly without an HTML browser. |
+`.p3g` (`text/vnd.pygrassreal.p3g`) is a declarative, UTF-8 plain-text scripting format for spatial scenes and multimedia pages. It controls images, video, audio, native vector overlays (`line`/`rect`/`path`), native HUD controls, and scroll timelines, while referencing external `.py3s` / `.py4s` 3D/4D assets — without HTML, CSS, DOM, JavaScript, XML/SVG, or PDF.
 
 ---
 
