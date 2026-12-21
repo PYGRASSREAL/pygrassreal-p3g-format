@@ -9,9 +9,7 @@
 
 [![Specification](https://img.shields.io/badge/Specification-v1.5-blue.svg)](SPECIFICATION.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![MIME Type](https://img.shields.io/badge/MIME%20(Pending)-text%2Fvnd.pygrassreal.p3g-yellow.svg)](SPECIFICATION.md)
 [![NVIDIA Inception](https://img.shields.io/badge/NVIDIA%20Inception-Program%20Member-76B900?logo=nvidia&logoColor=white)](https://www.nvidia.com/en-us/startups/)
-[![NASA Space Apps 2026](https://img.shields.io/badge/NASA%20Space%20Apps-2026%20Global%20Participant-0B3D91?logo=nasa&logoColor=white)](https://www.spaceappschallenge.org/)
 
 **A safe, non-Turing-complete UTF-8 declarative scripting format that controls images, video, audio, native vector overlays (`line`/`rect`/`path`), native HUD controls, and scroll timelines — and references `.py3s` / `.py4s` for 3D/4D models with zero HTML, CSS, DOM, JavaScript, XML/SVG, PDF, or embedded 3D binary data.**
 
